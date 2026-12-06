@@ -12,6 +12,7 @@ Runs in this order so Traefik, registry auth paths, fail2ban log readers, and Pr
 6. cms-oauth (Sveltia GitHub OAuth proxy at `auth.<base_domain>`)
 7. umami (web analytics at `analytics.<base_domain>`)
 8. prefect (workflow runner)
+9. pdf-drop (scaffold for manual HTTP `http://<ip>/<slug>` PDF drop)
 
 ## Co-location assumptions
 
@@ -19,7 +20,7 @@ Components are split into separate task files for readability, but they assume *
 
 | Cross-component link | Producer | Consumer(s) |
 |---|---|---|
-| `traefik` Docker network | [`traefik.yml`](tasks/traefik.yml) | registry, openobserve, cms-oauth, umami, prefect, apps |
+| `traefik` Docker network | [`traefik.yml`](tasks/traefik.yml) | registry, openobserve, cms-oauth, umami, prefect, pdf-drop, apps |
 | `letsencrypt` cert resolver (Traefik) | [`traefik.yml`](tasks/traefik.yml) | registry, openobserve, cms-oauth, umami, prefect, apps (via Docker labels) |
 | `/etc/traefik/auth/htpasswd` | [`registry.yml`](tasks/registry.yml) | Traefik basic-auth middleware |
 | `/var/log/traefik/access.log` | [`traefik.yml`](tasks/traefik.yml) | [`fail2ban-traefik.yml`](tasks/fail2ban-traefik.yml) jails |

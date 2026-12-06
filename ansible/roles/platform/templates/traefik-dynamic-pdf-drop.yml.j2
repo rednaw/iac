@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://json.schemastore.org/traefik-v2.json
+# Hidden PDF drop — managed manually after initial scaffold (Ansible uses force: false).
+#
+# Operator workflow:
+#   1. Drop the PDF (world-readable so nginx can read it):
+#        scp my.pdf ubuntu@{{ ansible_host | default(ansible_default_ipv4.address) }}:/var/lib/pdf-drop/file.pdf
+#        ssh ubuntu@{{ ansible_host | default(ansible_default_ipv4.address) }} chmod 644 /var/lib/pdf-drop/file.pdf
+#   2. Generate a slug (e.g. `openssl rand -hex 16`), uncomment the `routers:` block below,
+#      and replace REPLACE-WITH-SLUG. Traefik watches /etc/traefik/dynamic and reloads live.
+#   3. Smoke-test:
+#        curl -I http://{{ ansible_host | default(ansible_default_ipv4.address) }}/<slug>
+#   4. Rotate or disable: edit the slug, re-comment `routers:`, or remove /var/lib/pdf-drop/file.pdf.
+#
+# Priority 20000 beats redirects-http.yml (10000) so only this exact IP + slug stays on HTTP :80.
+http:
+  # routers:
+  #   pdf-drop:
+  #     rule: "Host(`{{ ansible_host | default(ansible_default_ipv4.address) }}`) && Path(`/REPLACE-WITH-SLUG`)"
+  #     entryPoints:
+  #       - web
+  #     priority: 20000
+  #     middlewares:
+  #       - pdf-drop-rewrite
+  #     service: pdf-drop
+
+  middlewares:
+    pdf-drop-rewrite:
+      replacePath:
+        path: "/file.pdf"
+
+  services:
+    pdf-drop:
+      loadBalancer:
+        servers:
+          - url: "http://pdf-drop:80"

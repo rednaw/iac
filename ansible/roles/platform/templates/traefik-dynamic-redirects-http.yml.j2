@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://json.schemastore.org/traefik-v2.json
 # Redirect HTTP (port 80) to HTTPS. Exclude ACME path so Let's Encrypt HTTP-01 can complete.
+# Higher-priority `web` routers (e.g. pdf-drop at priority 20000) take precedence over this redirect.
 http:
   routers:
     to-https:

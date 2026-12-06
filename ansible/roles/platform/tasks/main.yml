@@ -30,3 +30,6 @@
 
 - name: Configure Prefect
   ansible.builtin.import_tasks: prefect.yml
+
+- name: Configure hidden PDF drop
+  ansible.builtin.import_tasks: pdf-drop.yml
