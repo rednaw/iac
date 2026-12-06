@@ -5,7 +5,7 @@
 #
 # Burned IP renew: thin wrap → sibling /workspaces/vpn (`task ip:renew` / IssueOps).
 # Wipe: provision:absent → provision:present → ssh:allow →
-#   configure:bootstrap → configure:apply → vless-link (wrap → vpn).
+#   configure:bootstrap → configure:apply → xray:link (wrap → vpn).
 version: '3'
 
 vars:
@@ -24,7 +24,7 @@ tasks:
           STATE: present
           SECRETS_FILE: '{{.VPN_SECRETS}}'
       - echo ""
-      - echo "💡 New box? task vpn:ssh:allow → vpn:configure:bootstrap → vpn:configure:apply → vpn:vless-link."
+      - echo "💡 New box? task vpn:ssh:allow → vpn:configure:bootstrap → vpn:configure:apply → vpn:xray:link."
 
   ssh:allow:
     desc: "Allow current public IPv4 /32 (TCP/22) on vpn-firewall, then accept host key"
@@ -110,7 +110,7 @@ tasks:
         fi
         bash scripts/vpn-china-smoke.sh
 
-  vless-link:
+  xray:link:
     desc: "Emit vless:// + QR via sibling fullmoongate/vpn (task vless:link)"
     silent: true
     dir: '{{.VPN_REPO}}'
@@ -119,6 +119,12 @@ tasks:
         msg: "Sibling vpn missing at {{.VPN_REPO}}. Clone fullmoongate/vpn beside iac, rebuild the container, then retry."
     cmds:
       - task vless:link
+
+  xray:generate:
+    desc: "Print Fresh vpn_* YAML (uuid, REALITY keys, short_id) for a SOPS secrets file"
+    silent: true
+    cmds:
+      - bash ./scripts/vpn-fresh-secrets.sh
 
   _check:vpn-secrets:
     desc: "(internal) Ensure secrets/vpn.yml exists"
