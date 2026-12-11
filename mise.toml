@@ -13,6 +13,6 @@ crane = "0.22.1"  # google/go-containerregistry
 github-cli = "2.106.1"  # cli/cli
 hcloud = "1.72.1"  # hetznercloud/cli
 trivy = "0.76.2"  # aquasecurity/trivy
-shellcheck  = "0.11.0"    # koalaman/shellcheck
+shellcheck = "0.12.0"  # koalaman/shellcheck
 restic = "0.19.1"  # restic/restic
 uv = "0.13.13"  # astral-sh/uv
