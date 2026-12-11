@@ -8,7 +8,7 @@
 sops = "3.13.3"  # getsops/sops
 age = "1.4.0"  # FiloSottile/age
 yq = "4.54.3"  # mikefarah/yq
-task = "3.54.0"  # go-task/task
+task = "3.55.0"  # go-task/task
 crane = "0.22.1"  # google/go-containerregistry
 github-cli = "2.106.1"  # cli/cli
 hcloud = "1.72.1"  # hetznercloud/cli
