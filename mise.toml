@@ -15,4 +15,4 @@ hcloud = "1.72.1"  # hetznercloud/cli
 trivy = "0.77.0"  # aquasecurity/trivy
 shellcheck = "0.12.0"  # koalaman/shellcheck
 restic = "0.20.0"  # restic/restic
-uv = "0.13.15"  # astral-sh/uv
+uv = "0.14.0"  # astral-sh/uv
