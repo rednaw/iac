@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Travel SSH: allow current public IPv4 (/32, TCP/22) on one
+# Temporary SSH: allow current public IPv4 (/32, TCP/22) on one
 # purpose's firewalls (purpose=platform|vpn|gate).
 #
 #   task platform|vpn|gate:ssh:allow
@@ -71,7 +71,7 @@ fi
 echo "🌍 Public IPv4: ${MYIP} → purpose=${PURPOSE}"
 
 if hcloud server list -o noheader -o columns=ipv4 2>/dev/null | grep -Fxq "$MYIP"; then
-  echo "❌ ${MYIP} is a server address in this project — refusing (OneXray on?)." >&2
+  echo "❌ ${MYIP} is a server address in this project — refusing." >&2
   exit 1
 fi
 
@@ -99,7 +99,7 @@ for FW in $FIREWALLS; do
                   | select(.description != $m)' >/dev/null; then
       echo "⏭️  ${FW}: ${MYIP}/32 already on standing allowlist — skipping"
     else
-      echo "⏭️  ${FW}: ${MYIP}/32 already allowed (travel) — skipping"
+      echo "⏭️  ${FW}: ${MYIP}/32 already allowed (temporary) — skipping"
     fi
     SKIPPED=$((SKIPPED + 1))
     continue

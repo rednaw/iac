@@ -46,7 +46,7 @@ tasks:
       - task hostkeys:accept -- platform
 
   ssh:deny:
-    desc: "Remove platform:ssh:allow travel rules from platform-firewall"
+    desc: "Remove platform:ssh:allow temporary rules from platform-firewall"
     silent: true
     deps: [":_check:sops-key", ":_check:secrets"]
     cmds:

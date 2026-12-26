@@ -3,7 +3,7 @@
 # No cert, no port 80, no Traefik — the REALITY handshake borrows the dest's
 # identity; this box must look like a plain server forwarding to that site.
 
-- name: Hold Docker packages (travel window)
+- name: Hold Docker packages (maintenance)
   ansible.builtin.import_tasks: apt-hold.yml
 
 - name: Configure Xray REALITY container

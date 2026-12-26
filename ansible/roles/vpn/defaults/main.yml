@@ -10,7 +10,7 @@ vpn_xray_api_port: 10085
 vpn_xray_stats_user: shared
 vpn_usage_log: /var/log/xray-usage.log
 
-# Held so nothing bounces dockerd (and with it Xray) during the travel window.
+# Held so nothing bounces dockerd (and with it Xray) during maintenance.
 # Belt-and-braces: unattended-upgrades Allowed-Origins is Ubuntu-only, so
 # download.docker.com packages are never auto-upgraded anyway.
 vpn_held_packages:

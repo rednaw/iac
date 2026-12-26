@@ -1,5 +1,5 @@
 ---
-- name: Hold Docker packages so nothing bounces dockerd mid-trip
+- name: Hold Docker packages so nothing bounces dockerd during maintenance
   ansible.builtin.dpkg_selections:
     name: "{{ item }}"
     selection: hold

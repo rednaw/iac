@@ -35,7 +35,7 @@ tasks:
       - task hostkeys:accept -- vpn
 
   ssh:deny:
-    desc: "Remove vpn:ssh:allow travel rules from vpn-firewall"
+    desc: "Remove vpn:ssh:allow temporary rules from vpn-firewall"
     silent: true
     deps: [":_check:sops-key", ":_check:secrets", _check:vpn-secrets]
     cmds:
@@ -95,20 +95,6 @@ tasks:
           PLAYBOOK: playbooks/vpn.yml
           SECRETS_FILE: '{{.VPN_SECRETS}}'
           HCLOUD_SECRETS_SCRIPT: scripts/vpn-secrets.sh
-
-  smoke:
-    desc: "Hotel binary smoke (OneXray on): works? / renew? — exit 0 = OK"
-    silent: true
-    deps: [":_check:sops-key", ":_check:secrets", _check:vpn-secrets]
-    cmds:
-      - |
-        # Dest from secrets (override with VPN_DEST=… if needed). Soft-fail if sops hiccups.
-        if [ -z "${VPN_DEST:-}" ]; then
-          VPN_DEST=$(SOPS_AGE_KEY_FILE="{{.SOPS_KEY_FILE}}" sops -d "{{.VPN_SECRETS}}" 2>/dev/null \
-            | yq -r '.vpn_dest // ""' 2>/dev/null || true)
-          export VPN_DEST
-        fi
-        bash scripts/vpn-china-smoke.sh
 
   xray:link:
     desc: "Emit vless:// + QR via sibling fullmoongate/vpn (task vless:link)"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove travel SSH rules (description "Allow SSH from trusted IPs") from one
+# Remove temporary SSH rules (description "Allow SSH from trusted IPs") from one
 # purpose's firewalls (purpose=platform|vpn|gate).
 #
 #   task platform|vpn|gate:ssh:deny

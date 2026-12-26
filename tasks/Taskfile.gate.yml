@@ -33,7 +33,7 @@ tasks:
         bash ./scripts/ssh-allow.sh gate
 
   ssh:deny:
-    desc: "Remove gate:ssh:allow travel rules from gate-firewall (-- <id> for friend)"
+    desc: "Remove gate:ssh:allow temporary rules from gate-firewall (-- <id> for friend)"
     silent: true
     deps: [":_check:sops-key", ":_check:secrets", _check:gate-secrets]
     cmds:
